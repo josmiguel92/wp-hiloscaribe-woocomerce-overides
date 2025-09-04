@@ -29,3 +29,25 @@ add_filter('woocommerce_default_address_fields', function($fields) {
 	unset( $fields[ 'postcode' ][ 'validate' ] );
 	return $fields;
 });
+
+
+
+add_filter( 'woocommerce_order_number', 'prefijo_personalizado_orden_segun_pasarela', 1, 2 );
+function prefijo_personalizado_orden_segun_pasarela( $order_id, $order ) {
+    // Obtiene el ID de la pasarela de pago
+    $payment_gateway_id = $order->get_payment_method();
+
+    // Define tus prefijos aquí
+    $prefijo = '';
+    if ( 'psigate' == $payment_gateway_id ) {
+        $prefijo = 'TAXHL-';
+    } elseif ( 'tropipay' == $payment_gateway_id ) {
+        $prefijo = 'TTP-HILOS-';
+    }
+    elseif (str_contains($payment_gateway_id, 'paguelofacil')) {
+        $prefijo = 'PF-HILOS-';
+    }
+
+    // Devuelve el nuevo número de orden con el prefijo
+    return $prefijo . $order_id;
+}
