@@ -51,3 +51,35 @@ function prefijo_personalizado_orden_segun_pasarela( $order_id, $order ) {
     // Devuelve el nuevo número de orden con el prefijo
     return $prefijo . $order_id;
 }
+
+function change_paguelofacil_payment_method_gateway_text( $translation, $text, $domain ) {
+	if ( $domain == 'woocommerce-payments' && $text == 'Credit card / debit card' ) {
+		$translation = 'This string was changed with code!';
+	}
+	return $translation;
+    
+}
+add_filter( 'gettext_woocommerce-payments', 'change_paguelofacil_payment_method_gateway_text', 999, 3 );
+
+add_filter( 'woocommerce_gateway_title', 'cxc_change_paguelofacil_payment_gateway_title', 25, 2 );
+
+function cxc_change_paguelofacil_payment_gateway_title( $title, $gateway_id ){
+
+	if(str_contains($gateway_id, 'paguelofacil') ) {
+		$title = 'Paguelofacil';
+	}
+
+	return $title;
+}
+
+add_filter( 'woocommerce_gateway_description', 'cxc_change_paguelofacil_payment_gateway_description', 25, 2 );
+
+function cxc_change_paguelofacil_payment_gateway_description( $description, $gateway_id ) {
+
+	if( str_contains($gateway_id, 'paguelofacil') ) {
+		// you can use HTML tags here
+		$description = 'Paguelofacil es una plataforma de pagos que te permite pagar con tarjeta de crédito o cuenta bancaria.';
+	}
+
+	return $description;
+}
